@@ -51,7 +51,16 @@
 3. Revisa este traspaso.
 4. Ejecuta `bash harness/init.sh` antes de editar.
 
+## Sesión del 9-dic
+
+- API de WhatsApp hecha (src/api/routes.py, 14 tests, 62 en total; commit 2de8342). Ver progress.md → "Estado de la conexión con WhatsApp".
+- ngrok instalado y configurado; dominio `chaps-animate-shallot.ngrok-free.dev`.
+- Twilio pasó a cuenta de pago ($20). Falta encontrar el Sandbox clásico en la consola nueva y pegar el webhook.
+- El bot y ngrok corrían como tareas en segundo plano de la sesión de Claude: tras compactar o cerrar pueden estar apagados. Comprobar con `curl https://chaps-animate-shallot.ngrok-free.dev/health` y, si no responde, encenderlos de nuevo (comandos en progress.md).
+
 ## Siguiente paso recomendado (Recommended Next Step)
+
+- 9-dic: guiar a Jhonatan paso a paso, con capturas, hasta el Sandbox de WhatsApp (Home → Try it out → Communications → Send a WhatsApp message), hacer el join, pegar el webhook y probar "¿Aceptan cheques?" desde el celular. Luego actualizar el Excel (si está cerrado).
 
 - Si llegaron los datos reales: correr ingesta, `probar-busqueda` y `preguntar --csv` y actualizar el % en el Excel.
 - Si no: el evaluador automático de respuestas (`python main.py evaluar`), o ayudar a Jenner a arrancar `src/api/routes.py`.

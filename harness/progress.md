@@ -3,7 +3,23 @@
 ## Estado actual (Current State)
 
 **Última actualización (Last Updated):** 2026-12-09
-**Funcionalidad activa:** feat-003 - Fase 3 – WhatsApp (API hecha por Jhonatan el 9-dic; falta conectarla a Twilio con ngrok y probar desde el celular). feat-000 sigue en curso con Jenner; entrega el 11-dic
+**Funcionalidad activa:** feat-003 - Fase 3 – WhatsApp (API hecha y expuesta con ngrok el 9-dic; falta pegar la URL en el Sandbox de WhatsApp de Twilio y probar desde el celular). feat-000 sigue en curso con Jenner; entrega el 11-dic
+
+### Estado de la conexión con WhatsApp (9-dic, al compactar)
+
+- ngrok 3.39.13 instalado con winget (`C:\Users\JHONATAN\AppData\Local\Microsoft\WinGet\Packages\Ngrok.Ngrok_Microsoft.Winget.Source_8wekyb3d8bbwe\ngrok.exe`; en terminales nuevas basta `ngrok`), authtoken configurado (en %LOCALAPPDATA%\ngrok\ngrok.yml, no en .env). Dominio fijo gratis: `chaps-animate-shallot.ngrok-free.dev`
+- Encender: terminal 1 `python main.py servidor`; terminal 2 `ngrok http --url=chaps-animate-shallot.ngrok-free.dev 8000`. Comprobado: /health 200 desde internet y POST /whatsapp sin firma → 403
+- Webhook a pegar en Twilio: `https://chaps-animate-shallot.ngrok-free.dev/whatsapp` (POST)
+- Twilio: la cuenta Trial usa el flujo nuevo "Try out WhatsApp" (+1 737 250 8034, `join twilio-trial`, tester verificado = número de Jhonatan). No respondió al join, Logs vacío, y la doc dice "Direct TwiML XML is not supported during response" → no sirve para el bot
+- 9-dic: Jhonatan aprobó el presupuesto y pasó la cuenta a pago: tipo Full, saldo $20.00 (sin auto-recarga). Anotar en la hoja de presupuesto del Excel (6.2.2)
+- El Sandbox clásico (+1 415 523 8886, campo "When a message comes in", acepta TwiML) solo se configura en la consola legacy. Los enlaces `console.twilio.com/us1/develop/sms/try-it-out/whatsapp-learn` y `twilio.com/console/sms/whatsapp/sandbox` ya no funcionan (docs / not found)
+- SIGUIENTE CLIC: consola → Home → "Try it out" → pestaña Communications → "Send a WhatsApp message" (con la cuenta ya pagada) y revisar si aparece el Sandbox o "Sandbox settings"; si no, buscar en el menú de la cuenta un cambio a consola legacy. Guiar paso a paso con capturas
+- Código de recuperación 2FA de Twilio guardado por Jhonatan en `Escritorio\ACCESOS\twilio-recovery-code.txt` (fuera del repo)
+
+### Número propio (después del MVP o en paralelo)
+
+- Recomendado: chip prepago peruano nuevo (+51) que nunca haya estado en la app de WhatsApp; registrarlo en Twilio con WhatsApp Self Sign-up (Messaging → Senders → WhatsApp senders), Meta Business Portfolio, código por SMS/llamada al chip, aprobación del nombre por Meta (minutos a días; la verificación del negocio puede pedir RUC). El código del bot no cambia: solo se pega la misma URL en el sender
+- Costo estimado sin cupos gratis (Meta cobra respuestas desde el 1-oct-2026): conversación de 3 preguntas ≈ $0.11 ≈ S/ 0.42 (Twilio 6 × $0.005 + Meta 3 × ~$0.027 + OpenAI ~$0.003). Tarifa de Meta Perú tomada de terceros: confirmar en la tabla oficial
 
 ## Estado
 
@@ -50,7 +66,7 @@
 ## Bloqueos / Riesgos (Blockers / Risks)
 
 - [ ] 9-dic: entrega el 11-dic y la tarea 0.1 (datos reales) aún no llega; plan B: demo con el negocio de ejemplo (20/20)
-- [ ] Excel sin actualizar con la API (estaba abierto el 9-dic): marcar 3.1.1–3.1.3, 4.1.1, 4.1.2 y 4.2.2 como hechos y 4.2.1 al 80 % (falta probar la firma con Twilio real)
+- [ ] Excel sin actualizar (seguía abierto al compactar el 9-dic): marcar 3.1.1–3.1.3, 4.1.1, 4.1.2 y 4.2.2 como hechos, 4.2.1 al 80 % (falta probar la firma con Twilio real), 0.2.2 (Twilio: cuenta pagada, Sandbox pendiente) y 0.2.3 (ngrok) como hechos, y el gasto de $20 en la hoja de presupuesto. Antes, confirmar que Excel esté cerrado
 
 - [ ] Twilio corta el webhook a los 15 s: vigilar la latencia de gpt-5-mini
 - [ ] El disco persistente de Render solo existe en planes de pago: en Free hay que correr la ingesta al arrancar
