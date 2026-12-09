@@ -66,7 +66,7 @@
 ## Bloqueos / Riesgos (Blockers / Risks)
 
 - [ ] 9-dic: entrega el 11-dic y la tarea 0.1 (datos reales) aún no llega; plan B: demo con el negocio de ejemplo (20/20)
-- [ ] Excel sin actualizar (seguía abierto al compactar el 9-dic): marcar 3.1.1–3.1.3, 4.1.1, 4.1.2 y 4.2.2 como hechos, 4.2.1 al 80 % (falta probar la firma con Twilio real), 0.2.2 (Twilio: cuenta pagada, Sandbox pendiente) y 0.2.3 (ngrok) como hechos, y el gasto de $20 en la hoja de presupuesto. Antes, confirmar que Excel esté cerrado
+- [x] Excel actualizado el 9-dic: 0.2.3, 3.1.1–3.1.3, 3.2.1, 4.1.1, 4.1.2 y 4.2.2 hechos; 0.2.2 y 4.2.1 al 80 %. Avance total 55 % (antes 37 %). El gasto de $20 de Twilio quedó en la evidencia de 0.2.2 (el Excel no tiene hoja de presupuesto)
 
 - [ ] Twilio corta el webhook a los 15 s: vigilar la latencia de gpt-5-mini
 - [ ] El disco persistente de Render solo existe en planes de pago: en Free hay que correr la ingesta al arrancar

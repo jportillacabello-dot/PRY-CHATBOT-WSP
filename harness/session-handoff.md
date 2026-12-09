@@ -3,7 +3,7 @@
 ## Objetivo actual (Current Objective)
 
 - Meta: MVP de chatbot RAG en WhatsApp (26-nov → 11-dic-2026), ≥ 18/20 preguntas correctas.
-- Estado actual: código de Jhonatan (Fases 1 y 2) terminado y probado con el negocio de ejemplo. Bloqueado por la tarea 0.1 de Jenner (negocio real, documentos, 20 preguntas). Avance total 37 %.
+- Estado actual: código de Jhonatan (Fases 1 y 2) terminado y probado con el negocio de ejemplo. Bloqueado por la tarea 0.1 de Jenner (negocio real, documentos, 20 preguntas). Avance total 55 % (9-dic).
 - Rama / commit: `main` en https://github.com/jportillacabello-dot/PRY-CHATBOT-WSP (último: ver `git log --oneline -1`).
 
 ## Completado en las sesiones del 26 y 28-nov
