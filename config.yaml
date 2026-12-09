@@ -34,6 +34,17 @@ llm:
 mensajes:
   sin_info: "Lo siento, no tengo esa información."
   vacio: "¡Hola! Escríbeme tu consulta y te ayudo."
+  respaldo: "Disculpa, tuve un problema para responder. Inténtalo de nuevo en unos minutos."
+  solo_texto: "Por ahora solo puedo leer mensajes de texto. Escríbeme tu consulta."
+  muy_largo: "Tu mensaje es muy largo. Escríbeme la consulta en menos de {max} caracteres."
+  limite: "Recibí muchos mensajes seguidos. Espera un minuto y vuelve a escribirme."
+
+api:
+  max_caracteres_entrada: 500         # mensajes más largos se rechazan (guardrail)
+  max_caracteres_respuesta: 1500      # WhatsApp corta en 1600; cada mensaje extra se cobra
+  mensajes_por_minuto: 10             # por número de teléfono
+  timeout_respuesta: 13               # segundos; Twilio corta el webhook a los 15
+  validar_firma: true                 # X-Twilio-Signature; en local se puede apagar con VALIDAR_FIRMA_TWILIO=false
 
 evaluacion:
   meta_acierto: 0.9                   # 18 de 20

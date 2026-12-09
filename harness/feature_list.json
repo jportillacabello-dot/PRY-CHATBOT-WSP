@@ -31,12 +31,12 @@
     {
       "id": "feat-003",
       "name": "Fase 3 – WhatsApp",
-      "description": "src/api/routes.py con FastAPI y POST /whatsapp: lee Body, llama a src.pipeline.rag_pipeline.responder() (ya existe) y devuelve TwiML. Se levanta con uvicorn src.api.routes:app. Twilio Sandbox + ngrok configurados. Terminado cuando el bot responde desde el celular. Responsable: Jenner. Fecha: 4–6 dic.",
+      "description": "src/api/routes.py con FastAPI y POST /whatsapp: lee Body, llama a src.pipeline.rag_pipeline.responder() (ya existe) y devuelve TwiML. Se levanta con uvicorn src.api.routes:app. Twilio Sandbox + ngrok configurados. Terminado cuando el bot responde desde el celular. Responsable: Jenner (la API la dejó hecha Jhonatan el 9-dic). Fecha: 4–6 dic.",
       "dependencies": [
         "feat-000"
       ],
-      "status": "not-started",
-      "evidence": ""
+      "status": "in-progress",
+      "evidence": "9-dic: src/api/routes.py (GET /health, POST /whatsapp con firma, guardrails, respaldo, log anonimizado, precarga); tests/test_api.py 14 tests; init.sh 62 passed; servidor real con el ejemplo responde en 1.8–3.5 s. Falta: Sandbox + ngrok y prueba desde el celular."
     },
     {
       "id": "feat-004",
@@ -72,7 +72,7 @@
     {
       "id": "feat-007",
       "name": "Mejoras finales (comparación con laburen-ai-agent)",
-      "description": "Hacer al final del MVP. 1) GET /health en src/api/ para que Render y Twilio sepan si el bot está vivo; endpoint de prueba sin WhatsApp solo protegido con clave o desactivado en producción. 2) Respaldo cuando OpenAI falla o pasa de 15 s: devolver el fragmento más relevante en lugar de solo un mensaje genérico. 3) Procfile o render.yaml con el comando de arranque (uvicorn src.api.routes:app) y la ingesta al iniciar si no existe chroma_db/. 4) docs/despliegue-whatsapp.md (Twilio Sandbox, ngrok, Render) y README con endpoints, enlace a la demo y sección de despliegue. 5) logging de Python en lugar de print, para ver errores ordenados en los logs de Render. Origen: tabla comparativa del 28-nov-2026. Responsables: Jenner (1, 3, 4, 5) y Jhonatan (2).",
+      "description": "Hacer al final del MVP. (Hechos el 9-dic: GET /health y logging de Python en src/api/.) 1) GET /health en src/api/ para que Render y Twilio sepan si el bot está vivo; endpoint de prueba sin WhatsApp solo protegido con clave o desactivado en producción. 2) Respaldo cuando OpenAI falla o pasa de 15 s: devolver el fragmento más relevante en lugar de solo un mensaje genérico. 3) Procfile o render.yaml con el comando de arranque (uvicorn src.api.routes:app) y la ingesta al iniciar si no existe chroma_db/. 4) docs/despliegue-whatsapp.md (Twilio Sandbox, ngrok, Render) y README con endpoints, enlace a la demo y sección de despliegue. 5) logging de Python en lugar de print, para ver errores ordenados en los logs de Render. Origen: tabla comparativa del 28-nov-2026. Responsables: Jenner (1, 3, 4, 5) y Jhonatan (2).",
       "dependencies": [
         "feat-005"
       ],

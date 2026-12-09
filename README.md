@@ -32,7 +32,7 @@ python main.py ingestar                         # data/documentos/ → base vect
 python main.py probar-busqueda                  # ¿la búsqueda trae el fragmento correcto?
 python main.py preguntar "¿A qué hora abren?"   # una pregunta (sin texto: conversación)
 python main.py preguntar --csv data/preguntas_prueba.csv
-uvicorn src.api.routes:app                      # servidor del webhook (Fase 3)
+python main.py servidor                         # webhook de WhatsApp (= uvicorn src.api.routes:app)
 ```
 
 Para probar sin datos reales, usa el negocio ficticio de `data/ejemplo/`:
@@ -41,6 +41,20 @@ Para probar sin datos reales, usa el negocio ficticio de `data/ejemplo/`:
 python main.py ingestar --docs data/ejemplo/documentos
 python main.py preguntar --csv data/ejemplo/preguntas_prueba.csv
 ```
+
+### Conectar WhatsApp en local (Twilio Sandbox + ngrok)
+
+1. `python main.py servidor` y, en otra terminal, `ngrok http 8000` (o `ngrok http --url=TU-DOMINIO.ngrok-free.app 8000` con el dominio fijo gratis).
+2. Abre `https://…ngrok…/health`: debe responder `{"status":"ok"}`.
+3. En Twilio → Messaging → Try it out → Send a WhatsApp message → **Sandbox settings**, pega `https://…ngrok…/whatsapp` en *When a message comes in* (método POST) y guarda.
+4. Desde un celular unido al Sandbox (`join palabra-palabra`), escribe una pregunta.
+
+| Endpoint | Para qué |
+|---|---|
+| `GET /health` | comprobar que el servidor está vivo (Render y pruebas) |
+| `POST /whatsapp` | webhook de Twilio: devuelve la respuesta en TwiML |
+
+El webhook valida la firma `X-Twilio-Signature` con `TWILIO_AUTH_TOKEN`: un `curl` directo recibe 403 (es lo esperado). Para probar en local sin Twilio, agrega `VALIDAR_FIRMA_TWILIO=false` en `.env` y quítalo después. Guardrails (en `config.yaml`, sección `api`): solo texto, máximo 500 caracteres, 10 mensajes por minuto por número, respuesta de respaldo si OpenAI falla o tarda más de 13 s, y respuesta recortada a 1500 caracteres. Cada consulta queda en `logs/log_preguntas.csv` con el teléfono anonimizado.
 
 Tests: `python -m pytest` (no llaman a OpenAI). También corren solos en GitHub en cada push (pestaña *Actions*).
 

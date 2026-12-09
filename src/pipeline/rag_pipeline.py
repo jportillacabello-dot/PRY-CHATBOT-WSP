@@ -3,7 +3,7 @@
 Expone el contrato que usa la API: responder(pregunta) -> str.
 
 Pasos:
-    1. Abrir base y modelo   una sola vez por proceso
+    1. Abrir base y modelo   una sola vez por proceso (precargar() al arrancar el servidor)
     2. Responder             buscar, filtrar por umbral y, si pasa, llamar al LLM
 """
 
@@ -47,6 +47,12 @@ def _base_por_defecto() -> Chroma:
 @lru_cache(maxsize=1)
 def _llm_por_defecto() -> BaseChatModel:
     return crear_llm()
+
+
+def precargar() -> None:
+    """Abre la base y el modelo antes de la primera pregunta (evita ~7 s en frío)."""
+    _base_por_defecto()
+    _llm_por_defecto()
 
 
 # =====================================================================

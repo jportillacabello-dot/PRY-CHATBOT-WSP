@@ -19,11 +19,16 @@ from src.utils.config import RAIZ
 # == PASO 1: Verificar la clave — cargar .env y fallar claro si falta ==
 # =====================================================================
 
-def verificar_clave() -> None:
-    """Carga .env y falla con un mensaje claro si no hay OPENAI_API_KEY."""
+def cargar_env() -> None:
+    """Carga las variables de .env (si existe) sin pisar las del sistema."""
     from dotenv import load_dotenv
 
     load_dotenv(RAIZ / ".env")
+
+
+def verificar_clave() -> None:
+    """Carga .env y falla con un mensaje claro si no hay OPENAI_API_KEY."""
+    cargar_env()
     if not os.getenv("OPENAI_API_KEY"):
         raise RuntimeError("Falta OPENAI_API_KEY. Copia .env.example como .env y pega tu clave.")
 

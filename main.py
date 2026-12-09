@@ -1,7 +1,7 @@
 """Punto de entrada del chatbot RAG. Se corre siempre desde la raíz del proyecto.
 
 Uso:
-    python main.py ingestar                              # docs/ -> chroma_db/
+    python main.py ingestar                              # data/documentos/ -> chroma_db/
     python main.py ingestar --docs data/ejemplo/documentos   # con el negocio de ejemplo
     python main.py probar-busqueda                       # data/preguntas_prueba.csv
     python main.py probar-busqueda --preguntas data/ejemplo/preguntas_prueba.csv
@@ -9,7 +9,7 @@ Uso:
     python main.py preguntar                             # conversación
     python main.py preguntar --csv data/ejemplo/preguntas_prueba.csv
 
-Servidor (Fase 3): uvicorn src.api.routes:app
+    python main.py servidor                              # webhook de WhatsApp en el puerto 8000
 
 Solo lee argumentos, llama al pipeline o a la evaluación e imprime.
 """
@@ -117,6 +117,19 @@ def cmd_preguntar(args: argparse.Namespace) -> int:
 
 
 # =====================================================================
+# == COMANDO 4: servidor — webhook de WhatsApp (FastAPI + uvicorn) ==
+# =====================================================================
+
+def cmd_servidor(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    # Equivale a: uvicorn src.api.routes:app --host ... --port ...
+    print(f"Servidor en http://localhost:{args.port}  (salud: /health · webhook: POST /whatsapp)")
+    uvicorn.run("src.api.routes:app", host=args.host, port=args.port, reload=args.reload)
+    return 0
+
+
+# =====================================================================
 # == EJECUCIÓN: leer el subcomando y despachar ==
 # =====================================================================
 
@@ -146,6 +159,12 @@ def crear_parser() -> argparse.ArgumentParser:
     p.add_argument("--k", type=int, default=K)
     p.add_argument("--umbral", type=float, default=UMBRAL_DISTANCIA)
     p.set_defaults(funcion=cmd_preguntar)
+
+    p = sub.add_parser("servidor", help="levanta el webhook de WhatsApp (FastAPI)")
+    p.add_argument("--host", default="127.0.0.1", help="0.0.0.0 para aceptar conexiones de afuera (Render)")
+    p.add_argument("--port", type=int, default=8000)
+    p.add_argument("--reload", action="store_true", help="reinicia al guardar cambios (desarrollo)")
+    p.set_defaults(funcion=cmd_servidor)
     return parser
 
 

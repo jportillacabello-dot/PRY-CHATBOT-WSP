@@ -2,8 +2,8 @@
 
 ## Estado actual (Current State)
 
-**Última actualización (Last Updated):** 2026-11-28
-**Funcionalidad activa:** feat-002 - Fase 2 – Cadena RAG (hecha con el negocio de ejemplo; falta validar con datos reales). feat-000 sigue en curso con Jenner
+**Última actualización (Last Updated):** 2026-12-09
+**Funcionalidad activa:** feat-003 - Fase 3 – WhatsApp (API hecha por Jhonatan el 9-dic; falta conectarla a Twilio con ngrok y probar desde el celular). feat-000 sigue en curso con Jenner; entrega el 11-dic
 
 ## Estado
 
@@ -27,6 +27,8 @@
 - [x] Guía general reutilizable: docs/referencias/estructura-proyecto-rag.md (copia global en ~/.claude/instrucciones/)
 - [x] Estructura por carpetas aplicada: main.py, config.yaml, src/{ingestion,chunking,embeddings,vectordb,retrieval,prompts,llm,pipeline,evaluation,api,utils}, logs/. 48 tests OK; mismo resultado con OpenAI (18/18 búsqueda, 20/20 respuestas, máximo 3.3 s)
 
+- [x] API FastAPI (9-dic, Jhonatan): src/api/routes.py con GET /health y POST /whatsapp (TwiML), firma X-Twilio-Signature (URL pública desde X-Forwarded-*), solo texto, máx. 500 caracteres, 10 mensajes/min por número, timeout 13 s con mensaje de respaldo, respuesta recortada a 1500, log CSV con teléfono anonimizado (sha256), logging de Python y precarga de base y modelo al arrancar. Valores en config.yaml (api, mensajes). `python main.py servidor`. tests/test_api.py: 14 tests; total 62
+
 ### Qué está en curso (What's In Progress)
 
 - [ ] Fase 0 – Preparación (Jenner, 26–27 nov)
@@ -38,14 +40,17 @@
 
 ### Qué sigue (What's Next)
 
-1. Jhonatan: invitar a Jenner como colaborador en GitHub (Settings → Collaborators) y revisar si el repo es público (tiene el Excel con horas y presupuesto)
-2. Jhonatan: pasarle a Jenner por canal seguro las variables de .env (OPENAI_API_KEY —idealmente una clave propia con límite de gasto— y las de Twilio, que es una cuenta compartida)
-3. Avisar a Jenner: su webhook va en `src/api/routes.py` (instrucciones en `src/api/__init__.py`), usa `responder()` de `src/pipeline/rag_pipeline.py`, se levanta con `uvicorn src.api.routes:app`; los documentos reales van en `data/documentos/`; la portada con instalación es el README raíz
+1. (Hecho) Jenner ya es colaborador y tiene las variables de .env
+2. Conectar WhatsApp en local (README, sección "Conectar WhatsApp en local"): `python main.py servidor` + `ngrok http 8000`, pegar `https://…/whatsapp` en Sandbox settings de Twilio y probar desde el celular (pasos 3.2 y 3.3 del Excel). Confirmar también Sandbox (0.2.2) y ngrok (0.2.3)
+3. Avisar a Jenner: la API ya existe (src/api/routes.py); le quedan la prueba desde WhatsApp, Render (Fase 5), README/demo (Fase 6)
 4. Jenner: tarea 0.1 (negocio, documentos en data/documentos/, 20 preguntas en data/preguntas_prueba.csv con fuente_esperada) y activar el Sandbox de WhatsApp en Twilio
 5. Jhonatan, cuando lleguen los datos: `python main.py ingestar` → `python main.py probar-busqueda` (ajustar umbral en config.yaml) → `python main.py preguntar --csv data/preguntas_prueba.csv` dos veces (meta ≥ 18/20) y actualizar el % en el Excel
 6. Opcional mientras tanto (Jhonatan): evaluador automático de respuestas (`src/evaluation/answer_eval.py` + `python main.py evaluar`) para las tareas 2.3, 4.3 y 5.3
 
 ## Bloqueos / Riesgos (Blockers / Risks)
+
+- [ ] 9-dic: entrega el 11-dic y la tarea 0.1 (datos reales) aún no llega; plan B: demo con el negocio de ejemplo (20/20)
+- [ ] Excel sin actualizar con la API (estaba abierto el 9-dic): marcar 3.1.1–3.1.3, 4.1.1, 4.1.2 y 4.2.2 como hechos y 4.2.1 al 80 % (falta probar la firma con Twilio real)
 
 - [ ] Twilio corta el webhook a los 15 s: vigilar la latencia de gpt-5-mini
 - [ ] El disco persistente de Render solo existe en planes de pago: en Free hay que correr la ingesta al arrancar
@@ -68,6 +73,8 @@
 - **CLAUDE.md y .claude/ fuera del repo y de su historial al cierre** (Fase 6, ver CLAUDE.md)
 
 ## Evidencia de cierre (Evidence of Completion)
+
+- [x] 9-dic, API: `bash harness/init.sh` → 62 passed. Servidor real (`VALIDAR_FIRMA_TWILIO=false python main.py servidor`) con el ejemplo: /health 200; "¿Aceptan cheques?" → "No aceptamos cheques." en 3.5 s; "¿Venden pizzas?" → sin información en 1.8 s; log con teléfono anonimizado. Sin precarga, la primera pregunta tardó > 13 s (arranque en frío ≈ 11 s) y salió el respaldo: por eso se precarga al arrancar
 
 - [x] `bash init.sh` pasa: 9 tests OK (2026-11-26)
 - [x] `python ingesta.py --docs ejemplo/docs`: 3 archivos, 3 páginas, 5 fragmentos; se detiene con mensaje claro por falta de OPENAI_API_KEY
