@@ -5,16 +5,19 @@
 **Última actualización (Last Updated):** 2026-12-09
 **Funcionalidad activa:** feat-003 - Fase 3 – WhatsApp (API hecha y expuesta con ngrok el 9-dic; falta pegar la URL en el Sandbox de WhatsApp de Twilio y probar desde el celular). feat-000 sigue en curso con Jenner; entrega el 11-dic
 
-### Estado de la conexión con WhatsApp (9-dic, al compactar)
+### Estado de la conexión con WhatsApp (9-dic, tarde)
 
-- ngrok 3.39.13 instalado con winget (`C:\Users\JHONATAN\AppData\Local\Microsoft\WinGet\Packages\Ngrok.Ngrok_Microsoft.Winget.Source_8wekyb3d8bbwe\ngrok.exe`; en terminales nuevas basta `ngrok`), authtoken configurado (en %LOCALAPPDATA%\ngrok\ngrok.yml, no en .env). Dominio fijo gratis: `chaps-animate-shallot.ngrok-free.dev`
-- Encender: terminal 1 `python main.py servidor`; terminal 2 `ngrok http --url=chaps-animate-shallot.ngrok-free.dev 8000`. Comprobado: /health 200 desde internet y POST /whatsapp sin firma → 403
-- Webhook a pegar en Twilio: `https://chaps-animate-shallot.ngrok-free.dev/whatsapp` (POST)
-- Twilio: la cuenta Trial usa el flujo nuevo "Try out WhatsApp" (+1 737 250 8034, `join twilio-trial`, tester verificado = número de Jhonatan). No respondió al join, Logs vacío, y la doc dice "Direct TwiML XML is not supported during response" → no sirve para el bot
-- 9-dic: Jhonatan aprobó el presupuesto y pasó la cuenta a pago: tipo Full, saldo $20.00 (sin auto-recarga). Anotar en la hoja de presupuesto del Excel (6.2.2)
-- El Sandbox clásico (+1 415 523 8886, campo "When a message comes in", acepta TwiML) solo se configura en la consola legacy. Los enlaces `console.twilio.com/us1/develop/sms/try-it-out/whatsapp-learn` y `twilio.com/console/sms/whatsapp/sandbox` ya no funcionan (docs / not found)
-- SIGUIENTE CLIC: consola → Home → "Try it out" → pestaña Communications → "Send a WhatsApp message" (con la cuenta ya pagada) y revisar si aparece el Sandbox o "Sandbox settings"; si no, buscar en el menú de la cuenta un cambio a consola legacy. Guiar paso a paso con capturas
-- Código de recuperación 2FA de Twilio guardado por Jhonatan en `Escritorio\ACCESOS\twilio-recovery-code.txt` (fuera del repo)
+- Sandbox clásico descartado: la consola nueva de Twilio no lo tiene y no hay cambio a la legacy. Camino elegido: número propio de Twilio + WhatsApp Self Sign-up
+- Perfil de cumplimiento (Trust Hub "prueba") aprobado. Número comprado: **+1 980 455 7884** (Local EE. UU., $1.15/mes; Perú no tiene números en Twilio)
+- Self Sign-up hecho: tipo de cuenta Direct Customer; Meta creó el portafolio "Detalia" (ID 4545320145720619), la WABA "Detalia" (ID 1872983083833722) y el sender `whatsapp:+19804557884`: ONLINE en Twilio, límite 250 clientes/24 h
+- Webhook del sender (comprobado por la API v2 Channels/Senders): `https://chaps-animate-shallot.ngrok-free.dev/whatsapp`, POST, sin Messaging Service
+- **BLOQUEO:** Meta marca la WABA como "Cuenta restringida" ("el proveedor de soluciones tendrá que verificar tu empresa"): no puede responder ni iniciar conversaciones. El mensaje de prueba llega a Meta (✓✓), pero Twilio registra 0 mensajes. Causa probable: cuenta nueva sin sitio web
+- Acciones de Jhonatan: "Solicitar revisión" en el Business Support Home de Meta y ticket a Twilio Support (sender, WABA ID, pedir la verificación)
+- Plan: si sigue restringida el 10-dic a mediodía → plan B, el número de prueba de WhatsApp Cloud API de Meta (adaptar `src/api/routes.py`: GET de verificación, POST JSON, respuesta por Graph API, firma X-Hub-Signature-256). Respaldo para la entrega: demo en consola (`python main.py preguntar`)
+- Al reactivarse: encender el servidor y ngrok (comandos abajo), escribir al +1 980 455 7884 y verificar el log y la firma. Luego Excel 0.2.2, 3.2.2 y 4.2.1
+- ngrok: `C:\Users\JHONATAN\AppData\Local\Microsoft\WinGet\Packages\Ngrok.Ngrok_Microsoft.Winget.Source_8wekyb3d8bbwe\ngrok.exe` (en terminales nuevas basta `ngrok`); authtoken en %LOCALAPPDATA%\ngrok\ngrok.yml. Encender: `python main.py servidor` + `ngrok http --url=chaps-animate-shallot.ngrok-free.dev 8000`
+- Gastos Twilio: $20 de saldo (sin auto-recarga) + número $1.15/mes
+- Código de recuperación 2FA de Twilio: lo guarda Jhonatan en `Escritorio\ACCESOS\twilio-recovery-code.txt` (fuera del repo)
 
 ### Número propio (después del MVP o en paralelo)
 
