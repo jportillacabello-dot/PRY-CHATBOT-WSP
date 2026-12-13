@@ -24,3 +24,6 @@ harness-kit/
 .DS_Store
 Thumbs.db
 ~$*
+
+# Capturas de pantalla locales (no se suben)
+docs/capturas/
