@@ -4,7 +4,7 @@ Expone el contrato que usa la API: responder(pregunta) -> str.
 
 Pasos:
     1. Abrir base y modelo   una sola vez por proceso (precargar() al arrancar el servidor)
-    2. Responder             buscar, filtrar por umbral y, si pasa, llamar al LLM
+    2. Responder             buscar, filtrar por umbral y llamar al LLM con lo relevante
 """
 
 from __future__ import annotations
@@ -77,10 +77,11 @@ def responder_con_detalle(
     resultados = buscar(pregunta, base or _base_por_defecto(), k)
     distancias = [round(d, 3) for _, d in resultados]
 
-    # 2.3 Guardrail: solo los relevantes; si no hay, no se llama al LLM
+    # 2.3 Guardrail: al LLM solo llegan los fragmentos relevantes. Si no hay
+    #     ninguno, igual se le llama con el CONTEXTO vacío: así responde a un
+    #     saludo o agradecimiento, y para lo demás el prompt lo obliga a decir
+    #     el mensaje de "sin información"
     relevantes = filtrar_relevantes(resultados, umbral)
-    if not relevantes:
-        return Respuesta(MENSAJE_SIN_INFO, distancias=distancias)
 
     # 2.4 Llamar al LLM con reglas + contexto + pregunta (prompts, llm)
     salida = (llm or _llm_por_defecto()).invoke(armar_mensajes(pregunta, relevantes))

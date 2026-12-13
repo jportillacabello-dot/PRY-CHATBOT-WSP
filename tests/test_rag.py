@@ -62,10 +62,11 @@ def test_con_contexto_relevante_llama_al_llm_con_contexto_y_pregunta(base, llm):
     assert "CONTEXTO:" in humano.content and "¿A qué hora abren los domingos?" in humano.content
 
 
-def test_sin_contexto_relevante_no_llama_al_llm(base, llm):
-    r = responder_con_detalle("¿Quién ganó el mundial?", base=base, llm=llm, umbral=0.0)
-    assert r.texto == MENSAJE_SIN_INFO
-    assert not r.uso_llm and llm.recibido == []
+def test_sin_contexto_relevante_llama_al_llm_con_contexto_vacio(base, llm):
+    r = responder_con_detalle("hola", base=base, llm=llm, umbral=0.0)
+    assert r.uso_llm and r.fuentes == []
+    _, humano = llm.recibido[0]
+    assert "(vacío" in humano.content and "Pastelería" not in humano.content
 
 
 def test_pregunta_vacia_no_busca_ni_llama_al_llm(llm):

@@ -133,9 +133,9 @@ main .wrap { padding-block: 24px; display: grid; gap: 16px; }
         <text x="384" y="458" class="t">Umbral de relevancia</text>
         <line x1="480" y1="471" x2="480" y2="488" class="ln" marker-end="url(#ah)"/>
 
-        <!-- Excepción: sin contexto relevante no se llama al LLM -->
+        <!-- Sin contexto relevante: el LLM recibe el CONTEXTO vacío -->
         <line x1="615" y1="453" x2="698" y2="453" class="ln dash" marker-end="url(#ah)"/>
-        <text x="706" y="449" class="ts">sin contexto: no llama al LLM</text>
+        <text x="706" y="449" class="ts">sin contexto: LLM con CONTEXTO vacío</text>
         <text x="706" y="466" class="ts">responde "no tengo esa información"</text>
 
         <rect x="345" y="490" width="270" height="46" rx="4" class="step"/>
@@ -206,7 +206,7 @@ main .wrap { padding-block: 24px; display: grid; gap: 16px; }
     <div class="notes">
       <div class="note"><b>Carpetas de src/</b>Entrada: <code>api/</code> (webhook, firma, filtros, TwiML). Orquestación: <code>pipeline/</code>. Pasos: <code>retrieval/</code>, <code>prompts/</code>, <code>llm/</code>, <code>vectordb/</code>; ingesta con <code>ingestion/</code>, <code>chunking/</code> y <code>embeddings/</code>. Valores en <code>config.yaml</code>.</div>
       <div class="note"><b>Contrato entre los dos</b><code>api/routes.py</code> solo llama a <code>pipeline.rag_pipeline.responder(pregunta) -&gt; str</code>. Ya existe: se conecta directo.</div>
-      <div class="note"><b>Guardrails contra inventar</b>Umbral de relevancia (<code>retrieval/</code>) y reglas del prompt (<code>prompts/system_prompt.txt</code>), Jhonatan: sin fragmentos relevantes no se llama al LLM, y el prompt no sigue instrucciones del cliente ni revela sus reglas.</div>
+      <div class="note"><b>Guardrails contra inventar</b>Umbral de relevancia (<code>retrieval/</code>) y reglas del prompt (<code>prompts/system_prompt.txt</code>), Jhonatan: al LLM solo llegan los fragmentos relevantes (sin ninguno, recibe el CONTEXTO vacío y solo puede saludar o decir "no tengo esa información"), y el prompt no sigue instrucciones del cliente ni revela sus reglas.</div>
       <div class="note"><b>Guardrails de costo y errores</b>Solo texto, máximo 500 caracteres y 10 mensajes por minuto por número; respuesta en un solo mensaje y texto de respaldo si OpenAI falla o pasa de 15 s (<code>api/</code>, Jenner).</div>
       <div class="note"><b>Dónde corre</b>Pruebas: PC + ngrok. Producción: Render, con ChromaDB en disco persistente o reconstruida al arrancar.</div>
       <div class="note"><b>Fuera del MVP</b>Memoria de conversación, audios e imágenes, panel de administración, varios negocios y moderación con un modelo aparte.</div>

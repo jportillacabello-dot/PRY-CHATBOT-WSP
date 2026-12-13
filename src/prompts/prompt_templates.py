@@ -38,6 +38,8 @@ def cargar_prompt(ruta: Path = PROMPT_PATH) -> str:
 # =====================================================================
 
 def armar_contexto(documentos: list[Document]) -> str:
+    if not documentos:
+        return "(vacío: no hay información del negocio sobre este mensaje)"
     return "\n\n".join(f"[{d.metadata.get('fuente', '?')}]\n{d.page_content}" for d in documentos)
 
 
