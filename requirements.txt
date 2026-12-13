@@ -25,4 +25,4 @@ PyYAML==6.0.4
 
 # Tests
 pytest==9.2.0
-httpx==0.28.1        # lo usa TestClient de FastAPI (tests/test_api.py)
+httpx==0.28.1        # envía las respuestas a la Graph API de Meta (src/api/) y lo usa TestClient en los tests

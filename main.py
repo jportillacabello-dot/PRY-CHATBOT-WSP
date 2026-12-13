@@ -124,7 +124,7 @@ def cmd_servidor(args: argparse.Namespace) -> int:
     import uvicorn
 
     # Equivale a: uvicorn src.api.routes:app --host ... --port ...
-    print(f"Servidor en http://localhost:{args.port}  (salud: /health · webhook: POST /whatsapp)")
+    print(f"Servidor en http://localhost:{args.port}  (salud: /health · webhooks: POST /whatsapp Twilio, /meta Meta)")
     uvicorn.run("src.api.routes:app", host=args.host, port=args.port, reload=args.reload)
     return 0
 

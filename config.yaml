@@ -44,7 +44,11 @@ api:
   max_caracteres_respuesta: 1500      # WhatsApp corta en 1600; cada mensaje extra se cobra
   mensajes_por_minuto: 10             # por número de teléfono
   timeout_respuesta: 13               # segundos; Twilio corta el webhook a los 15
-  validar_firma: true                 # X-Twilio-Signature; en local se puede apagar con VALIDAR_FIRMA_TWILIO=false
+  validar_firma: true                 # X-Twilio-Signature y X-Hub-Signature-256 (Meta); en local se puede apagar con VALIDAR_FIRMA_TWILIO=false
+  meta:                               # WhatsApp Cloud API de Meta (canal directo, sin Twilio)
+    graph_version: v26.0              # versión de la Graph API (cambiar cuando Meta la retire)
+    url_base: https://graph.facebook.com
+    timeout_envio: 10                 # segundos para enviar la respuesta a Meta
 
 evaluacion:
   meta_acierto: 0.9                   # 18 de 20

@@ -4,7 +4,7 @@ Bot que responde por WhatsApp las consultas de los clientes de un negocio usando
 
 [![Tests](https://github.com/jportillacabello-dot/PRY-CHATBOT-WSP/actions/workflows/tests.yml/badge.svg)](https://github.com/jportillacabello-dot/PRY-CHATBOT-WSP/actions/workflows/tests.yml)
 
-**Flujo:** WhatsApp → Twilio → FastAPI (`src/api/`) → búsqueda en ChromaDB → gpt-5-mini → respuesta en TwiML. Diagrama completo con los guardrails: [docs/arquitectura](docs/arquitectura/README.md).
+**Flujo:** WhatsApp → Twilio o Meta (Cloud API) → FastAPI (`src/api/`) → búsqueda en ChromaDB → gpt-5-mini → respuesta (TwiML con Twilio, Graph API con Meta). Diagrama completo con los guardrails: [docs/arquitectura](docs/arquitectura/README.md).
 
 ## Instalación
 
@@ -42,19 +42,25 @@ python main.py ingestar --docs data/ejemplo/documentos
 python main.py preguntar --csv data/ejemplo/preguntas_prueba.csv
 ```
 
-### Conectar WhatsApp en local (Twilio Sandbox + ngrok)
+### Conectar WhatsApp en local (ngrok)
 
-1. `python main.py servidor` y, en otra terminal, `ngrok http 8000` (o `ngrok http --url=TU-DOMINIO.ngrok-free.app 8000` con el dominio fijo gratis).
+1. `python main.py servidor` y, en otra terminal, `ngrok http --url=TU-DOMINIO.ngrok-free.app 8000` (dominio fijo gratis de ngrok).
 2. Abre `https://…ngrok…/health`: debe responder `{"status":"ok"}`.
-3. En Twilio → Messaging → Try it out → Send a WhatsApp message → **Sandbox settings**, pega `https://…ngrok…/whatsapp` en *When a message comes in* (método POST) y guarda.
-4. Desde un celular unido al Sandbox (`join palabra-palabra`), escribe una pregunta.
+3. Conecta **uno** de los dos canales:
+
+| Canal | Cuándo usarlo | Dónde va la URL |
+|---|---|---|
+| **Meta directo** (WhatsApp Cloud API) | Número de prueba gratis de Meta, sin verificar el negocio | developers.facebook.com → tu app → WhatsApp → Configuración → Webhook: URL `https://…ngrok…/meta`, token = `META_VERIFY_TOKEN`; suscribir el campo `messages` |
+| **Twilio** | Número de Twilio registrado como WhatsApp Sender (requiere negocio verificado en Meta) | Twilio → Phone numbers & senders → WhatsApp → tu número → Configuration details → *Webhook URL* `https://…ngrok…/whatsapp` (POST) |
 
 | Endpoint | Para qué |
 |---|---|
 | `GET /health` | comprobar que el servidor está vivo (Render y pruebas) |
 | `POST /whatsapp` | webhook de Twilio: devuelve la respuesta en TwiML |
+| `GET /meta` | verificación del webhook de Meta (`hub.challenge`) |
+| `POST /meta` | webhook de Meta: responde 200 al instante y envía la respuesta por la Graph API |
 
-El webhook valida la firma `X-Twilio-Signature` con `TWILIO_AUTH_TOKEN`: un `curl` directo recibe 403 (es lo esperado). Para probar en local sin Twilio, agrega `VALIDAR_FIRMA_TWILIO=false` en `.env` y quítalo después. Guardrails (en `config.yaml`, sección `api`): solo texto, máximo 500 caracteres, 10 mensajes por minuto por número, respuesta de respaldo si OpenAI falla o tarda más de 13 s, y respuesta recortada a 1500 caracteres. Cada consulta queda en `logs/log_preguntas.csv` con el teléfono anonimizado.
+Claves en `.env` (ver `.env.example`): Twilio usa `TWILIO_AUTH_TOKEN`; Meta usa `META_ACCESS_TOKEN`, `META_PHONE_NUMBER_ID`, `META_APP_SECRET` y `META_VERIFY_TOKEN`. Cada canal valida su firma (`X-Twilio-Signature` o `X-Hub-Signature-256`): un `curl` directo recibe 403 (es lo esperado). Para probar en local sin firmas, agrega `VALIDAR_FIRMA_TWILIO=false` en `.env` y quítalo después. Guardrails (en `config.yaml`, sección `api`), iguales en los dos canales: solo texto, máximo 500 caracteres, 10 mensajes por minuto por número, respuesta de respaldo si OpenAI falla o tarda más de 13 s, y respuesta recortada a 1500 caracteres. Cada consulta queda en `logs/log_preguntas.csv` con el teléfono anonimizado.
 
 Tests: `python -m pytest` (no llaman a OpenAI). También corren solos en GitHub en cada push (pestaña *Actions*).
 

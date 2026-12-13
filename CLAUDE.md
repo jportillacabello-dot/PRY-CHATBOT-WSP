@@ -82,6 +82,7 @@ Si la verificación base falla, arréglala primero antes de añadir alcance nuev
 - **Guardrails**: en `retrieval/`, umbral de relevancia (sin fragmentos relevantes no se llama al LLM). En `api/`, solo texto, máximo 500 caracteres, 10 mensajes por minuto por número y respuesta de respaldo si OpenAI falla. Ver `docs/arquitectura/arquitectura-pipeline.html`.
 - **Contrato entre fases**: `src/pipeline/rag_pipeline.py` expone `responder(pregunta: str) -> str` (ya existe). `api/` solo depende de esa función y captura sus excepciones.
 - **Webhook**: Twilio envía formulario (requiere `python-multipart`), espera TwiML y corta a los 15 s. Validar `X-Twilio-Signature` y mantener respuestas cortas (cada mensaje extra se cobra).
+- **Canal Meta** (`/meta`, WhatsApp Cloud API directo, usado porque Meta restringe el sender de Twilio sin negocio verificado): `GET` responde `hub.challenge` si coincide `META_VERIFY_TOKEN`; `POST` valida `X-Hub-Signature-256` con `META_APP_SECRET`, responde 200 al instante y envía la respuesta con la Graph API (`META_ACCESS_TOKEN`, `META_PHONE_NUMBER_ID`; versión en `config.yaml`). Mismos guardrails que Twilio, más filtro de mensajes repetidos.
 - **Log**: en `logs/log_preguntas.csv` el número de teléfono va anonimizado.
 - **Modelos**: `gpt-5-mini` para responder, `text-embedding-3-small` para embeddings (ambos en `config.yaml`). Si se cambia el modelo de embeddings, hay que volver a correr `python main.py ingestar`.
 
