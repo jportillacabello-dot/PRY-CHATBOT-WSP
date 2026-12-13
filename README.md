@@ -4,7 +4,7 @@ Bot que responde por WhatsApp las consultas de los clientes de un negocio usando
 
 [![Tests](https://github.com/jportillacabello-dot/PRY-CHATBOT-WSP/actions/workflows/tests.yml/badge.svg)](https://github.com/jportillacabello-dot/PRY-CHATBOT-WSP/actions/workflows/tests.yml)
 
-**Flujo:** WhatsApp → Twilio o Meta (Cloud API) → FastAPI (`src/api/`) → búsqueda en ChromaDB → gpt-5-mini → respuesta (TwiML con Twilio, Graph API con Meta). Diagrama completo con los guardrails: [docs/arquitectura](docs/arquitectura/README.md).
+**Flujo:** WhatsApp → Twilio o Meta (Cloud API) → FastAPI (`src/api/`) → búsqueda en ChromaDB → gpt-5.4-mini → respuesta (TwiML con Twilio, Graph API con Meta). Diagrama completo con los guardrails: [docs/arquitectura](docs/arquitectura/README.md).
 
 ## Instalación
 

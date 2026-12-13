@@ -1,4 +1,4 @@
-"""Pipeline RAG: pregunta -> fragmentos -> gpt-5-mini -> respuesta.
+"""Pipeline RAG: pregunta -> fragmentos -> LLM (gpt-5.4-mini) -> respuesta.
 
 Expone el contrato que usa la API: responder(pregunta) -> str.
 

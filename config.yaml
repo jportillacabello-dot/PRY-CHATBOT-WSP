@@ -25,8 +25,8 @@ retrieval:
   umbral_distancia: 0.75              # calibrar con: python main.py probar-busqueda
 
 llm:
-  modelo: gpt-5-mini
-  reasoning_effort: minimal
+  modelo: gpt-5.4-mini                # gpt-5-mini fue retirado por OpenAI (dic-2026)
+  reasoning_effort: none              # gpt-5.4 no acepta "minimal"; "none" es el más rápido
   max_tokens: 600
   timeout: 10                         # segundos; Twilio corta el webhook a los 15
   max_retries: 1

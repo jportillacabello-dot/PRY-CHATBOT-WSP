@@ -1,4 +1,4 @@
-"""LLM: cliente de gpt-5-mini y extracción del texto de su respuesta.
+"""LLM: cliente del LLM (modelo en config.yaml) y extracción del texto de su respuesta.
 
 Pasos:
     1. Crear el cliente    modelo, razonamiento mínimo, timeout y reintentos

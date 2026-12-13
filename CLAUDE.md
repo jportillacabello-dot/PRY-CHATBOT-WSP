@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-MVP de un chatbot RAG en WhatsApp: responde las consultas de los clientes de un negocio usando **solo** sus documentos (Twilio → FastAPI → ChromaDB → gpt-5-mini → TwiML).
+MVP de un chatbot RAG en WhatsApp: responde las consultas de los clientes de un negocio usando **solo** sus documentos (Twilio → FastAPI → ChromaDB → gpt-5.4-mini → TwiML).
 
 - Plan, arquitectura C1/C2, herramientas y presupuesto: [docs/planificacion/README_MVP_Chatbot_RAG_WhatsApp.md](docs/planificacion/README_MVP_Chatbot_RAG_WhatsApp.md)
 - Fechas, horas, responsables y % de avance por paso: `docs/planificacion/Plan_MVP_Chatbot_RAG_WhatsApp.xlsx`
@@ -84,7 +84,7 @@ Si la verificación base falla, arréglala primero antes de añadir alcance nuev
 - **Webhook**: Twilio envía formulario (requiere `python-multipart`), espera TwiML y corta a los 15 s. Validar `X-Twilio-Signature` y mantener respuestas cortas (cada mensaje extra se cobra).
 - **Canal Meta** (`/meta`, WhatsApp Cloud API directo, usado porque Meta restringe el sender de Twilio sin negocio verificado): `GET` responde `hub.challenge` si coincide `META_VERIFY_TOKEN`; `POST` valida `X-Hub-Signature-256` con `META_APP_SECRET`, responde 200 al instante y envía la respuesta con la Graph API (`META_ACCESS_TOKEN`, `META_PHONE_NUMBER_ID`; versión en `config.yaml`). Mismos guardrails que Twilio, más filtro de mensajes repetidos.
 - **Log**: en `logs/log_preguntas.csv` el número de teléfono va anonimizado.
-- **Modelos**: `gpt-5-mini` para responder, `text-embedding-3-small` para embeddings (ambos en `config.yaml`). Si se cambia el modelo de embeddings, hay que volver a correr `python main.py ingestar`.
+- **Modelos**: `gpt-5.4-mini` para responder (gpt-5-mini lo retiró OpenAI en dic-2026; con gpt-5.4 `reasoning_effort` va en `none`, no `minimal`), `text-embedding-3-small` para embeddings (ambos en `config.yaml`). Si se cambia el modelo de embeddings, hay que volver a correr `python main.py ingestar`.
 
 ## Artefactos requeridos
 
