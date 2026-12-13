@@ -13,7 +13,7 @@ Vista de pipeline del chatbot, con los guardrails y las carpetas de `src/` que h
 
 ```bash
 "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --disable-gpu --hide-scrollbars \
-  --force-device-scale-factor=1 --window-size=1200,1580 \
+  --force-device-scale-factor=1 --window-size=1200,1600 \
   --screenshot="$(cygpath -w "$PWD")\\docs\\arquitectura\\arquitectura-pipeline.png" \
   "file:///$(cygpath -m "$PWD")/docs/arquitectura/arquitectura-pipeline.html"
 ```
