@@ -51,16 +51,18 @@
 3. Revisa este traspaso.
 4. Ejecuta `bash harness/init.sh` antes de editar.
 
-## Sesión del 9-dic
+## Sesiones del 9 al 13-dic (WhatsApp)
 
-- API de WhatsApp hecha (src/api/routes.py, 14 tests, 62 en total; commit 2de8342). Ver progress.md → "Estado de la conexión con WhatsApp".
-- ngrok instalado y configurado; dominio `chaps-animate-shallot.ngrok-free.dev`.
-- Twilio pasó a cuenta de pago ($20). Falta encontrar el Sandbox clásico en la consola nueva y pegar el webhook.
-- El bot y ngrok corrían como tareas en segundo plano de la sesión de Claude: tras compactar o cerrar pueden estar apagados. Comprobar con `curl https://chaps-animate-shallot.ngrok-free.dev/health` y, si no responde, encenderlos de nuevo (comandos en progress.md).
+- Twilio: número +1 980 455 7884 registrado (negocio "Detalia"), pero Meta dejó la cuenta **restringida** y para quitarla exige verificar el negocio con RUC, que Jhonatan no tiene. El canal `/whatsapp` (Twilio) queda listo pero inactivo
+- **Plan B en uso:** canal Meta directo `/meta` (WhatsApp Cloud API) con el número de prueba **+1 555 644 2768**. Funciona de punta a punta (13-dic): webhook validado, `messages` suscrito, respuesta entregada en el celular
+- OpenAI retiró `gpt-5-mini`; ahora se usa `gpt-5.4-mini` con `reasoning_effort: none`. 20/20 en las preguntas del ejemplo
+- 75 tests pasan. Último commit: ver `git log`
+- El bot y ngrok corren como tareas en segundo plano de la sesión de Claude: tras compactar o cerrar pueden estar apagados. Comprobar con `curl https://chaps-animate-shallot.ngrok-free.dev/health` y encender en orden: 1) `python main.py servidor`, 2) `ngrok http --url=chaps-animate-shallot.ngrok-free.dev 8000`
 
 ## Siguiente paso recomendado (Recommended Next Step)
 
-- 9-dic: guiar a Jhonatan paso a paso, con capturas, hasta el Sandbox de WhatsApp (Home → Try it out → Communications → Send a WhatsApp message), hacer el join, pegar el webhook y probar "¿Aceptan cheques?" desde el celular. Luego actualizar el Excel (si está cerrado).
-
-- Si llegaron los datos reales: correr ingesta, `probar-busqueda` y `preguntar --csv` y actualizar el % en el Excel.
-- Si no: el evaluador automático de respuestas (`python main.py evaluar`), o ayudar a Jenner a arrancar `src/api/routes.py`.
+1. Revisar el resultado de la prueba final de Jhonatan: 3 preguntas al +1 555 644 2768 ("¿Aceptan cheques?", "¿A qué hora abren los domingos?", "¿Quién ganó el último mundial?"). Verificarlo en `logs/log_preguntas.csv` (estado `ok`) y en el log del servidor
+2. Si sale bien: marcar en el Excel 0.2.2, 3.2.1, 3.2.2 y 4.2.1 (comprobar antes que el Excel esté cerrado) y feat-003 → done, con su evidencia
+3. Seguridad: token permanente de Meta (usuario del sistema en Meta Business; el temporal vence ~24 h después del 13-dic 15:10) y restablecer el App Secret (pasó por el chat). Jhonatan escribe los valores nuevos directo en `.env`
+4. Opcional: subir `graph_version` a v27.0 (Meta ya la ofrece); Fase 5 (Render) usará la misma URL `/meta` cambiando ngrok por el dominio de Render
+5. Datos reales de Jenner (tarea 0.1): ingesta + `probar-busqueda` + `preguntar --csv`

@@ -36,7 +36,7 @@
         "feat-000"
       ],
       "status": "in-progress",
-      "evidence": "9-dic: src/api/routes.py (GET /health, POST /whatsapp con firma, guardrails, respaldo, log anonimizado, precarga); tests/test_api.py 14 tests; init.sh 62 passed; servidor real con el ejemplo responde en 1.8–3.5 s. Falta: Sandbox + ngrok y prueba desde el celular."
+      "evidence": "9-dic: src/api/routes.py (GET /health, POST /whatsapp con firma, guardrails, respaldo, log anonimizado, precarga); tests/test_api.py 14 tests; init.sh 62 passed; servidor real con el ejemplo responde en 1.8–3.5 s. Falta: Sandbox + ngrok y prueba desde el celular. | 13-dic: canal Meta /meta (WhatsApp Cloud API, número de prueba +1 555 644 2768) probado con WhatsApp real: webhook validado, firma OK, respuesta entregada. Twilio /whatsapp listo pero la cuenta de Meta \"Detalia\" está restringida (sin RUC). LLM cambiado a gpt-5.4-mini (gpt-5-mini retirado): 20/20. 75 tests. Falta confirmar la prueba final de 3 preguntas y el token permanente."
     },
     {
       "id": "feat-004",
